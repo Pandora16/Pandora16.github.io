@@ -1,5 +1,159 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Каталог — NOCTURNE</title><link rel="stylesheet" href="style.css"></head><body><div class="topline">OBJECTS OF DARK BEAUTY · ДОСТАВКА ПО ВСЕЙ РОССИИ</div><header class="wrap nav"><a class="brand" href="index.html">NOCTURNE<span>.</span></a><nav class="navlinks"><a href="index.html">Главная</a><a href="catalog.html">Каталог</a><a href="index.html#story">О бренде</a><a href="index.html#benefits">Материалы</a></nav><div class="nav-actions"><a class="icon-link" href="favorites.html" title="Избранное" aria-label="Избранное">♡ <sup id="favoriteCount">0</sup></a><a class="cart-link" href="catalog.html?openCart=1" id="headerCart">КОРЗИНА · <b id="cartCount">0</b></a></div></header>
-<main class="wrap"><div class="pagehead"><div class="eyebrow">Коллекция / 2026</div><h1>Каталог</h1><p class="muted">Выберите украшение, которое станет вашим личным символом.</p></div><div class="filters"><button class="active" data-filter="all">Все</button><button class="outline" data-filter="Кольца">Кольца</button><button class="outline" data-filter="Серьги">Серьги</button><button class="outline" data-filter="Колье">Колье</button></div><div class="grid" id="products"></div></main>
-<footer class="footer"><div class="wrap">NOCTURNE © 2026 · <a href="index.html">На главную</a></div></footer>
-<div class="drawer-backdrop" id="backdrop"></div><aside class="drawer" id="drawer"><div class="drawer-head"><h2>Ваша корзина</h2><button class="outline" id="closeCart">Закрыть</button></div><div id="cartItems"></div><div class="drawer-total"><span>Итого</span><strong id="cartTotal">0 ₽</strong></div><a class="button" href="checkout.html" id="checkoutLink">Оформить заказ</a><p class="notice" style="margin-top:18px">Демо-магазин: заказ не будет отправлен в реальную службу доставки.</p></aside><div class="toast" id="toast"></div>
-<script src="app.js"></script><script src="catalog.js"></script></body></html>
+
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Каталог — NOCTURNE</title>
+
+    <link rel="stylesheet" href="style.css">
+  <!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115231020', 'ym');
+
+    ym(115231020, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/115231020" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+  
+</head>
+<body>
+
+    <!-- Верхняя информационная строка -->
+    <div class="topline">
+        OBJECTS OF DARK BEAUTY · ДОСТАВКА ПО ВСЕЙ РОССИИ
+    </div>
+
+    <!-- Шапка сайта -->
+    <header class="wrap nav">
+        <a class="brand" href="index.html">
+            NOCTURNE<span>.</span>
+        </a>
+        <nav class="navlinks">
+            <a href="index.html">Главная</a>
+            <a href="catalog.html">Каталог</a>
+            <a href="index.html#story">О бренде</a>
+            <a href="index.html#benefits">Материалы</a>
+        </nav>
+
+        <div class="nav-actions">
+            <a
+                class="icon-link"
+                href="favorites.html"
+                title="Избранное"
+                aria-label="Избранное"
+            >
+                ♡ <sup id="favoriteCount">0</sup>
+            </a>
+            <a
+                class="cart-link"
+                href="catalog.html?openCart=1"
+                id="headerCart"
+            >
+                КОРЗИНА · <b id="cartCount">0</b>
+            </a>
+        </div>
+    </header>
+
+
+    <!-- Основное содержимое -->
+    <main class="wrap">
+        <!-- Заголовок каталога -->
+        <div class="pagehead">
+            <div class="eyebrow">
+                Коллекция / 2026
+            </div>
+            <h1>Каталог</h1>
+            <p class="muted">
+                Выберите украшение, которое станет вашим личным символом.
+            </p>
+        </div>
+
+
+        <!-- Фильтры товаров -->
+        <div class="filters">
+            <button class="active" data-filter="all">
+                Все
+            </button>
+            <button class="outline" data-filter="Кольца">
+                Кольца
+            </button>
+            <button class="outline" data-filter="Серьги">
+                Серьги
+            </button>
+            <button class="outline" data-filter="Колье">
+                Колье
+            </button>
+        </div>
+
+        <!-- Сетка товаров -->
+        <div class="grid" id="products"></div>
+    </main>
+
+
+    <!-- Подвал сайта -->
+    <footer class="footer">
+        <div class="wrap">
+            NOCTURNE © 2026 ·
+            <a href="index.html">
+                На главную
+            </a>
+        </div>
+    </footer>
+
+    <!-- Затемнение фона при открытии корзины -->
+    <div class="drawer-backdrop" id="backdrop"></div>
+
+    <!-- Боковая панель корзины -->
+    <aside class="drawer" id="drawer">
+        <!-- Заголовок корзины -->
+        <div class="drawer-head">
+            <h2>Ваша корзина</h2>
+            <button class="outline" id="closeCart">
+                Закрыть
+            </button>
+        </div>
+
+        <!-- Список товаров в корзине -->
+        <div id="cartItems"></div>
+        <!-- Итоговая стоимость -->
+        <div class="drawer-total">
+
+            <span>Итого</span>
+
+            <strong id="cartTotal">
+                0 ₽
+            </strong>
+        </div>
+
+        <!-- Переход к оформлению заказа -->
+        <a
+            class="button"
+            href="checkout.html"
+            id="checkoutLink"
+        >
+            Оформить заказ
+        </a>
+        <!-- Информация о демонстрационном магазине -->
+        <p class="notice" style="margin-top: 18px;">
+            Демо-магазин: заказ не будет отправлен
+            в реальную службу доставки.
+        </p>
+    </aside>
+
+    <!-- Уведомления -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Подключение JavaScript -->
+    <script src="app.js"></script>
+    <script src="catalog.js"></script>
+
+</body>
+</html>
