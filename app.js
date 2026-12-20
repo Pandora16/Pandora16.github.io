@@ -64,8 +64,6 @@ function addToCart(id,size){
 document.addEventListener('DOMContentLoaded',()=>{
  updateCartCount();updateFavoriteCount();
  document.addEventListener('click',e=>{
-  const add=e.target.closest('[data-add-to-cart]');
-  if(add){e.preventDefault();const id=add.dataset.addToCart;const size=document.querySelector(`[data-card-size="${id}"]`)?.value;addToCart(id,size);return}
   const b=e.target.closest('[data-favorite]');
   if(b){e.preventDefault();e.stopPropagation();const added=toggleFavorite(b.dataset.favorite);b.classList.toggle('is-favorite',added);b.textContent=b.classList.contains('heart-btn')?(added?'♥':'♡'):(added?'♥ В избранном':'♡ В избранное');b.setAttribute('aria-label',added?'Убрать из избранного':'В избранное');toast(added?'Добавлено в избранное':'Удалено из избранного')}
  });
