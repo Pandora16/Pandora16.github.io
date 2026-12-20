@@ -1,9 +1,0 @@
-
-document.addEventListener('DOMContentLoaded',()=>{
-const id=new URLSearchParams(location.search).get('id'),p=PRODUCTS[id],root=document.getElementById('productDetail');
-if(!p){root.innerHTML='<div class="empty"><h2>Украшение не найдено</h2><a class="button" href="catalog.html">В каталог</a></div>';return}
-document.title=p.name+' — NOCTURNE';
-root.innerHTML=`<div class="detail-visual"><div class="product-art large ${p.art}"></div></div><div class="detail-copy"><div class="eyebrow">${p.category} / NOCTURNE</div><h1>${p.name}</h1><div class="detail-price">${money(p.price)}</div><p class="muted">${p.description}</p><p><b>Материал:</b> ${p.metal}<br><b>Характеристики:</b> ${p.weight}</p><div class="field"><label>${p.category==='Кольца'?'Выберите размер кольца':(p.category==='Колье'?'Длина':'Размер')}</label><div class="size-options" id="sizeOptions">${p.sizes.map((s,i)=>`<button type="button" class="outline ${i===0?'selected':''}" data-size="${s}">${s}</button>`).join('')}</div><div class="size-note">${p.category==='Кольца'?'Если не знаете свой размер, рекомендуем измерить внутренний диаметр кольца или уточнить размер у консультанта.':''}</div></div><div class="detail-actions"><button id="addProduct">Добавить в корзину</button><button class="outline" data-favorite="${p.id}">${getFavorites().includes(p.id)?'♥ В избранном':'♡ В избранное'}</button></div><div class="detail-meta">Бережная упаковка · Доставка по всей России · Серебро 925 пробы</div></div>`;
-let selected=p.sizes[0];document.getElementById('sizeOptions').addEventListener('click',e=>{const b=e.target.closest('[data-size]');if(!b)return;selected=b.dataset.size;document.querySelectorAll('[data-size]').forEach(x=>x.classList.toggle('selected',x===b));trackGoal('product_size_select',{product:id,size:selected})});
-document.getElementById('addProduct').addEventListener('click',()=>addToCart(id,selected));trackGoal('product_view',{product:id,category:p.category});
-});
