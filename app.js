@@ -32,9 +32,43 @@ function getFavorites(){try{return JSON.parse(localStorage.getItem('nocturne_fav
 function saveFavorites(f){localStorage.setItem('nocturne_favorites',JSON.stringify([...new Set(f)]));updateFavoriteCount()}
 function updateCartCount(){const n=Object.values(getCart()).reduce((a,b)=>a+b.qty,0);document.querySelectorAll('#cartCount').forEach(x=>x.textContent=n)}
 function updateFavoriteCount(){const n=getFavorites().length;document.querySelectorAll('#favoriteCount').forEach(x=>x.textContent=n)}
-function trackGoal(name,params={}){window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'demo_goal',goal:name,...params});if(typeof ym==='function'&&window.YANDEX_METRIKA_ID){ym(window.YANDEX_METRIKA_ID,'reachGoal',name,params)}}
+
+function trackGoal(name, params = {}) {
+    window.dataLayer = window.dataLayer || [];
+
+    window.dataLayer.push({
+        event: 'demo_goal',
+        goal: name,
+        ...params
+    });
+
+    if (typeof ym === 'function') {
+        ym(115231020, 'reachGoal', name, params);
+    }
+}
+
 function toast(s){const t=document.getElementById('toast');if(!t)return;t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}
-function toggleFavorite(id){let f=getFavorites();const added=!f.includes(id);f=added?[...f,id]:f.filter(x=>x!==id);saveFavorites(f);trackGoal(added?'add_to_favorites':'remove_from_favorites',{product:id});return added}
+
+function toggleFavorite(id) {
+    let favorites = getFavorites();
+    const added = !favorites.includes(id);
+    if (added) {
+        favorites.push(id);
+        // Отправляем цель в Яндекс.Метрику
+        trackGoal('favourite_add', {
+            product: id
+        });
+    } else {
+        favorites = favorites.filter(item => item !== id);
+        // Отдельное событие удаления
+        trackGoal('remove_from_favorites', {
+            product: id
+        });
+    }
+    saveFavorites(favorites);
+    return added;
+}
+
 function favoriteButton(id){const active=getFavorites().includes(id);return `<button class="heart-btn ${active?'is-favorite':''}" data-favorite="${id}" aria-label="${active?'Убрать из избранного':'В избранное'}">${active?'♥':'♡'}</button>`}
 function productCard(p){return `<article class="product" data-category="${p.category}">${favoriteButton(p.id)}<a href="product.html?id=${p.id}" class="product-link"><div class="product-art ${p.art}"></div><div class="product-info"><div><h3 class="product-title">${p.name}</h3><small>${p.metal} · ${p.weight}</small></div><b class="price">${money(p.price)}</b></div></a><a class="button outline card-details" href="product.html?id=${p.id}">Выбрать размер</a></article>`}
 function addToCart(id,size){
