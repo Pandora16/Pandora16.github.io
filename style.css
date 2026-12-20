@@ -15,4 +15,4 @@
 .materials-grid .feature{min-height:220px}
 .materials-grid .feature strong{display:block;margin-bottom:12px}
 .materials-note{max-width:700px;margin-top:25px}
-@media(max-width:760px){.story-layout{grid-template-columns:1fr;gap:20px}.card-actions{align-items:stretch}.card-add{font-size:9px;padding:10px 8px}}
+@media(max-width:760px){.story-layout{grid-template-columns:1fr;gap:20px}}

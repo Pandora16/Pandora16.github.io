@@ -36,24 +36,7 @@ function trackGoal(name,params={}){window.dataLayer=window.dataLayer||[];window.
 function toast(s){const t=document.getElementById('toast');if(!t)return;t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}
 function toggleFavorite(id){let f=getFavorites();const added=!f.includes(id);f=added?[...f,id]:f.filter(x=>x!==id);saveFavorites(f);trackGoal(added?'add_to_favorites':'remove_from_favorites',{product:id});return added}
 function favoriteButton(id){const active=getFavorites().includes(id);return `<button class="heart-btn ${active?'is-favorite':''}" data-favorite="${id}" aria-label="${active?'Убрать из избранного':'В избранное'}">${active?'♥':'♡'}</button>`}
-function productCard(p){
-  return `<article class="product" data-category="${p.category}">
-    ${favoriteButton(p.id)}
-    <a href="product.html?id=${p.id}" class="product-link">
-      <div class="product-art ${p.art}"></div>
-      <div class="product-info">
-        <div>
-          <h3 class="product-title">${p.name}</h3>
-          <small>${p.metal} · ${p.weight}</small>
-        </div>
-        <b class="price">${money(p.price)}</b>
-      </div>
-    </a>
-    <a class="button card-details" href="product.html?id=${p.id}">
-      Выбрать размер
-    </a>
-  </article>`;
-}
+function productCard(p){return `<article class="product" data-category="${p.category}">${favoriteButton(p.id)}<a href="product.html?id=${p.id}" class="product-link"><div class="product-art ${p.art}"></div><div class="product-info"><div><h3 class="product-title">${p.name}</h3><small>${p.metal} · ${p.weight}</small></div><b class="price">${money(p.price)}</b></div></a><a class="button outline card-details" href="product.html?id=${p.id}">Выбрать размер</a></article>`}
 function addToCart(id,size){
  const p=PRODUCTS[id];if(!p)return;
  const chosen=size||p.sizes[0]||'Универсальный размер';
