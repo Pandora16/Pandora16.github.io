@@ -4,10 +4,6 @@
 @media(max-width:760px){.navlinks{display:none}.hero{grid-template-columns:1fr;padding:45px 0}.hero-art{height:340px}.grid,.form-layout,.detail{grid-template-columns:1fr}.section-head{display:block}.product-art{height:220px}.product-art.large{height:340px}.brand{font-size:21px}.nav-actions{gap:6px}.cart-link{font-size:9px;padding:8px}.icon-link{padding:8px}.detail{gap:20px;padding-top:30px}}
 
 /* Карточки с быстрым добавлением в корзину */
-.card-actions{display:flex;align-items:end;gap:8px;margin-top:14px}
-.card-size-label{display:flex;flex-direction:column;gap:5px;color:var(--muted);font-size:10px;letter-spacing:.1em;text-transform:uppercase;flex:1;min-width:0}
-.card-size{width:100%;min-width:0;padding:10px 7px;background:#100e11;border:1px solid var(--line);color:var(--ink);font-size:12px}
-.card-add{padding:11px 12px;white-space:nowrap}
 .card-details{width:100%;margin-top:8px}
 .story-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px}
 .story-text{max-width:680px;color:#b7aab4}
