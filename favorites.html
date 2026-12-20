@@ -1,3 +1,137 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Избранное — NOCTURNE</title><link rel="stylesheet" href="style.css"></head><body><div class="topline">OBJECTS OF DARK BEAUTY · ДОСТАВКА ПО ВСЕЙ РОССИИ</div><header class="wrap nav"><a class="brand" href="index.html">NOCTURNE<span>.</span></a><nav class="navlinks"><a href="index.html">Главная</a><a href="catalog.html">Каталог</a><a href="index.html#story">О бренде</a><a href="index.html#benefits">Материалы</a></nav><div class="nav-actions"><a class="icon-link" href="favorites.html" title="Избранное" aria-label="Избранное">♡ <sup id="favoriteCount">0</sup></a><a class="cart-link" href="catalog.html?openCart=1" id="headerCart">КОРЗИНА · <b id="cartCount">0</b></a></div></header>
-<main class="wrap"><div class="pagehead"><div class="eyebrow">Ваша личная коллекция</div><h1>Избранное</h1><p class="muted">Украшения, к которым хочется вернуться.</p></div><div class="grid" id="favoriteProducts"></div></main>
-<footer class="footer"><div class="wrap">NOCTURNE © 2026 · <a href="catalog.html">В каталог</a></div></footer><div class="toast" id="toast"></div><script src="app.js"></script><script src="favorites.js"></script></body></html>
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Избранное — NOCTURNE</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Yandex.Metrika counter -->
+    <script type="text/javascript">
+        (function(m,e,t,r,i,k,a){
+            m[i]=m[i]||function(){
+                (m[i].a=m[i].a||[]).push(arguments)
+            };
+            m[i].l=1*new Date();
+
+            for (var j = 0; j < document.scripts.length; j++) {
+                if (document.scripts[j].src === r) {
+                    return;
+                }
+            }
+            k=e.createElement(t),
+            a=e.getElementsByTagName(t)[0],
+            k.async=1,
+            k.src=r,
+            a.parentNode.insertBefore(k,a)
+
+        })(window, document, 'script',
+           'https://mc.yandex.ru/metrika/tag.js?id=115231020', 'ym');
+
+        ym(115231020, 'init', {
+            ssr: true,
+            webvisor: true,
+            clickmap: true,
+            ecommerce: "dataLayer",
+            referrer: document.referrer,
+            url: location.href,
+            accurateTrackBounce: true,
+            trackLinks: true
+        });
+    </script>
+
+    <noscript>
+        <div>
+            <img
+                src="https://mc.yandex.ru/watch/115231020"
+                style="position:absolute; left:-9999px;"
+                alt=""
+            />
+        </div>
+    </noscript>
+    <!-- /Yandex.Metrika counter -->
+
+</head>
+<body>
+
+    <!-- Верхняя информационная строка -->
+    <div class="topline">
+        OBJECTS OF DARK BEAUTY · ДОСТАВКА ПО ВСЕЙ РОССИИ
+    </div>
+
+
+    <!-- Шапка сайта -->
+    <header class="wrap nav">
+        <a class="brand" href="index.html">
+            NOCTURNE<span>.</span>
+        </a>
+        <nav class="navlinks">
+            <a href="index.html">Главная</a>
+            <a href="catalog.html">Каталог</a>
+            <a href="index.html#story">О бренде</a>
+            <a href="index.html#benefits">Материалы</a>
+        </nav>
+
+        <div class="nav-actions">
+
+            <a
+                class="icon-link"
+                href="favorites.html"
+                title="Избранное"
+                aria-label="Избранное"
+            >
+                ♡ <sup id="favoriteCount">0</sup>
+            </a>
+
+            <a
+                class="cart-link"
+                href="catalog.html?openCart=1"
+                id="headerCart"
+            >
+                КОРЗИНА · <b id="cartCount">0</b>
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- Основное содержимое -->
+    <main class="wrap">
+        <div class="pagehead">
+            <div class="eyebrow">
+                Ваша личная коллекция
+            </div>
+            <h1>Избранное</h1>
+            <p class="muted">
+                Украшения, к которым хочется вернуться.
+            </p>
+        </div>
+
+
+        <!-- Список избранных товаров -->
+        <div class="grid" id="favoriteProducts"></div>
+
+    </main>
+
+
+    <!-- Подвал сайта -->
+    <footer class="footer">
+        <div class="wrap">
+            NOCTURNE © 2026 ·
+            <a href="catalog.html">
+                В каталог
+            </a>
+        </div>
+    </footer>
+
+
+    <!-- Уведомления -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Подключение JavaScript -->
+    <script src="app.js"></script>
+    <script src="favorites.js"></script>
+
+</body>
+</html>
