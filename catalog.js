@@ -90,11 +90,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Открытие и закрытие боковой корзины
-    function open() {
-        render();
-        drawer.classList.add('open');
-        back.classList.add('open');
-        trackGoal('cart_open');
+   function open() {
+    render();
+    drawer.classList.add('open');
+    back.classList.add('open');
+    trackGoal('cart_open');
+}
+window.openCartDrawer = open;
+    
     }
     function close() {
         drawer.classList.remove('open');
@@ -105,17 +108,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.getElementById('headerCart')?.addEventListener('click', e => {
         e.preventDefault();
-        open();
-    });
-
-    // Добавление товара из каталога
-    grid?.addEventListener('click', e => {
-        const button = e.target.closest('[data-add-cart]');
-        if (!button) return;
-
-        const id = button.dataset.addCart;
-
-        addToCart(id);
         open();
     });
 
