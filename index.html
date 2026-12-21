@@ -291,25 +291,50 @@
 
     </footer>
 
+<!-- Затемнение фона при открытии корзины -->
+<div class="drawer-backdrop" id="backdrop"></div>
 
+<!-- Боковая панель корзины -->
+<aside class="drawer" id="drawer">
+    <div class="drawer-head">
+        <h2>Ваша корзина</h2>
+        <button class="outline" id="closeCart">Закрыть</button>
+    </div>
+
+    <div id="cartItems"></div>
+
+    <div class="drawer-total">
+        <span>Итого</span>
+        <strong id="cartTotal">0 ₽</strong>
+    </div>
+
+    <a class="button" href="checkout.html" id="checkoutLink">
+        Оформить заказ
+    </a>
+
+    <p class="notice" style="margin-top: 18px;">
+        Демо-магазин: заказ не будет отправлен
+        в реальную службу доставки.
+    </p>
+</aside>
+    
     <!-- Уведомления -->
     <div class="toast" id="toast"></div>
 
 
     <!-- Подключение JavaScript -->
     <script src="app.js"></script>
+<script src="catalog.js"></script>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-
-            document.getElementById('homeProducts').innerHTML =
-                Object.values(PRODUCTS)
-                    .slice(0, 3)
-                    .map(productCard)
-                    .join('');
-
-        });
-    </script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        document.getElementById('homeProducts').innerHTML =
+            Object.values(PRODUCTS)
+                .slice(0, 3)
+                .map(productCard)
+                .join('');
+    });
+</script>
 
 </body>
 </html>
