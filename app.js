@@ -106,11 +106,54 @@ function addToCart(id,size){
  if(!c[key])c[key]={id,size:chosen,qty:0};
  c[key].qty++;saveCart(c);trackGoal('add_to_cart',{product:id,size:chosen});toast('Добавлено в корзину');
 }
-document.addEventListener('DOMContentLoaded',()=>{
- updateCartCount();updateFavoriteCount();
- document.addEventListener('click',e=>{
-  const b=e.target.closest('[data-favorite]');
-  if(b){e.preventDefault();e.stopPropagation();const added=toggleFavorite(b.dataset.favorite);b.classList.toggle('is-favorite',added);b.textContent=b.classList.contains('heart-btn')?(added?'♥':'♡'):(added?'♥ В избранном':'♡ В избранное');b.setAttribute('aria-label',added?'Убрать из избранного':'В избранное');toast(added?'Добавлено в избранное':'Удалено из избранного')}
- });
- document.querySelectorAll('[data-goal]').forEach(el=>el.addEventListener('click',()=>trackGoal(el.dataset.goal)));
+
+document.addEventListener('DOMContentLoaded', () => {
+    updateCartCount();
+    updateFavoriteCount();
+
+    // Обработка избранного и добавления в корзину
+    document.addEventListener('click', e => {
+        const favorite = e.target.closest('[data-favorite]');
+
+        if (favorite) {
+            e.preventDefault();
+            e.stopPropagation();
+
+            const added = toggleFavorite(favorite.dataset.favorite);
+
+            favorite.classList.toggle('is-favorite', added);
+            favorite.textContent = added ? '♥' : '♡';
+            favorite.setAttribute(
+                'aria-label',
+                added ? 'Убрать из избранного' : 'В избранное'
+            );
+
+            toast(added ? 'Добавлено в избранное' : 'Удалено из избранного');
+            return;
+        }
+
+        const addButton = e.target.closest('[data-add-cart]');
+
+        if (addButton) {
+            e.preventDefault();
+
+            const id = addButton.dataset.addCart;
+            addToCart(id);
+
+            // Открываем корзину, если на странице есть её панель
+            if (typeof openCartDrawer === 'function') {
+                openCartDrawer();
+            } else {
+                window.location.href = 'catalog.html?openCart=1';
+            }
+
+            return;
+        }
+
+        const goalElement = e.target.closest('[data-goal]');
+
+        if (goalElement) {
+            trackGoal(goalElement.dataset.goal);
+        }
+    });
 });
