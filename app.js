@@ -70,7 +70,35 @@ function toggleFavorite(id) {
 }
 
 function favoriteButton(id){const active=getFavorites().includes(id);return `<button class="heart-btn ${active?'is-favorite':''}" data-favorite="${id}" aria-label="${active?'Убрать из избранного':'В избранное'}">${active?'♥':'♡'}</button>`}
-function productCard(p){return `<article class="product" data-category="${p.category}">${favoriteButton(p.id)}<a href="product.html?id=${p.id}" class="product-link"><div class="product-art ${p.art}"></div><div class="product-info"><div><h3 class="product-title">${p.name}</h3><small>${p.metal} · ${p.weight}</small></div><b class="price">${money(p.price)}</b></div></a><a class="button outline card-details" href="product.html?id=${p.id}">Выбрать размер</a></article>`}
+
+function productCard(p) {
+    return `
+        <article class="product" data-category="${p.category}">
+            ${favoriteButton(p.id)}
+
+            <a href="product.html?id=${p.id}" class="product-link">
+                <div class="product-art ${p.art}"></div>
+
+                <div class="product-info">
+                    <div>
+                        <h3 class="product-title">${p.name}</h3>
+                        <small>${p.metal} · ${p.weight}</small>
+                    </div>
+                    <b class="price">${money(p.price)}</b>
+                </div>
+            </a>
+
+            <button
+                type="button"
+                class="button outline card-details"
+                data-add-cart="${p.id}"
+            >
+                Добавить в корзину
+            </button>
+        </article>
+    `;
+}
+
 function addToCart(id,size){
  const p=PRODUCTS[id];if(!p)return;
  const chosen=size||p.sizes[0]||'Универсальный размер';
