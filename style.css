@@ -16,3 +16,72 @@
 .materials-grid .feature strong{display:block;margin-bottom:12px}
 .materials-note{max-width:700px;margin-top:25px}
 @media(max-width:760px){.story-layout{grid-template-columns:1fr;gap:20px}}
+
+/* Товары внутри боковой корзины */
+.drawer-item {
+    display: grid;
+    grid-template-columns: 90px 1fr auto;
+    gap: 14px;
+    align-items: start;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.drawer-product-art {
+    width: 90px;
+    height: 100px;
+    min-height: 100px;
+}
+
+.drawer-product-info {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.drawer-product-info > b {
+    font-size: 15px;
+}
+
+.drawer-size-label {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.drawer-size-label select {
+    width: 100%;
+    padding: 8px;
+    color: var(--text);
+    background: var(--card);
+    border: 1px solid var(--line);
+}
+
+.drawer-details {
+    color: var(--gold);
+    font-size: 12px;
+    text-decoration: underline;
+}
+
+.drawer-quantity {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+.drawer-quantity button {
+    padding: 4px 10px;
+}
+
+.drawer-delete {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 22px;
+    cursor: pointer;
+}
+
